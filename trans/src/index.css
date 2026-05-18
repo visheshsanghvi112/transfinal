@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", serif;
+  --font-serif: "Instrument Serif", serif;
+  
+  --color-brand-blue: #4F46E5;
+  --color-aurora-1: #8B5CF6;
+  --color-aurora-2: #00E0D3;
+  --color-aurora-3: #4F46E5;
+
+  /* Semantic Theme Mapping */
+  --color-app-bg: var(--app-bg);
+  --color-app-bg-accent: var(--app-bg-accent);
+  --color-app-surface: var(--app-surface);
+  --color-app-border: var(--app-border);
+  --color-app-text-primary: var(--app-text-primary);
+  --color-app-text-secondary: var(--app-text-secondary);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-secondary: var(--app-accent-secondary);
+}
+
+:root {
+  /* Premium Light Theme - Vibrant Indigo/Teal */
+  --app-bg: #F8FAFC;
+  --app-bg-accent: #F1F5F9;
+  --app-surface: rgba(255, 255, 255, 0.75);
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-text-primary: #0F172A;
+  --app-text-secondary: #475569;
+  --app-accent: #4F46E5;
+  --app-accent-secondary: #0EA5E9;
+  --app-glow: rgba(79, 70, 229, 0.06);
+  --card-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.08);
+  --aurora-opacity: 0.12;
+  --grid-opacity: 0.04;
+  
+  /* Adaptive Gradient Tokens */
+  --grad-primary: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%);
+  --grad-surface: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(241,245,249,0.7) 100%);
+  --grad-text: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+  --mesh-opacity: 0.12;
+}
+
+.dark {
+  /* Premium Dark Theme - Electric Space Dark */
+  --app-bg: #030712;
+  --app-bg-accent: #0B0F19;
+  --app-surface: rgba(15, 23, 42, 0.4);
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text-primary: #F9FAFB;
+  --app-text-secondary: #9CA3AF;
+  --app-accent: #8B5CF6;
+  --app-accent-secondary: #00E0D3;
+  --app-glow: rgba(139, 92, 246, 0.18);
+  --card-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+  --aurora-opacity: 0.25;
+  --grid-opacity: 0.07;
+
+  /* Adaptive Gradient Tokens */
+  --grad-primary: linear-gradient(135deg, #8B5CF6 0%, #00E0D3 100%);
+  --grad-surface: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+  --grad-text: linear-gradient(135deg, #F9FAFB 0%, #9CA3AF 100%);
+  --mesh-opacity: 0.3;
+}
+
+@layer base {
+  body {
+    @apply antialiased transition-colors duration-700 selection:bg-brand-blue selection:text-white bg-app-bg text-app-text-primary;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-2xl transition-all duration-700 bg-app-surface border border-app-border shadow-[var(--card-shadow)];
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br transition-all duration-700;
+    background-image: var(--grad-text);
+  }
+  
+  .aurora-bg {
+    @apply absolute inset-0 overflow-hidden pointer-events-none transition-opacity duration-1000;
+    opacity: var(--aurora-opacity);
+    background: radial-gradient(circle at 50% 50%, var(--app-glow), transparent 70%);
+  }
+
+  .mesh-gradient {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+      radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.1) 0px, transparent 50%);
+    @apply opacity-0 transition-opacity duration-1000;
+    opacity: var(--mesh-opacity);
+    filter: blur(80px);
+  }
+  
+  .aurora-circle {
+    @apply absolute rounded-full mix-blend-soft-light filter blur-[120px];
+    transition: all 1s ease-in-out;
+  }
+  
+  .holographic-border {
+    position: relative;
+    padding: 1px;
+    background: var(--grad-primary);
+    background-size: 200% 200%;
+    animation: holo-flow 6s ease infinite;
+    @apply rounded-sm overflow-hidden transition-all duration-700;
+  }
+
+  .glass-card::before {
+    content: "";
+    @apply absolute inset-0 -z-10 bg-gradient-to-br opacity-0 transition-opacity duration-700;
+    background: var(--grad-surface);
+  }
+
+  .glass-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .animate-gradient-slow {
+    background-size: 200% 200%;
+    animation: gradient-slow 8s linear infinite;
+  }
+}
+
+@keyframes holo-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes gradient-slow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--app-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  @apply rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-accent);
+}

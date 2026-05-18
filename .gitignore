@@ -1,0 +1,39 @@
+# Dependencies
+**/node_modules/
+node_modules/
+
+# Next.js Build Output & Cache
+**/.next/
+.next/
+
+# Build outputs
+**/dist/
+dist/
+build/
+out/
+
+# Environment files
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+.env
+
+# Logs and Caches
+**/*.log
+**/.eslintcache
+**/*.tsbuildinfo
+.npm
+.yarn
+
+# IDE and OS files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db

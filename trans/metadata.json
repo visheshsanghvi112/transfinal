@@ -1,0 +1,8 @@
+{
+  "name": "Trans-Venture",
+  "description": "Premium M&A and Strategic Growth Advisory for Enterprise Technology Companies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-app: #ffffff;
+  --text-app: #0f172a;
+  --text-muted: #475569;
+  --brand-primary: #ffffff;
+  --brand-secondary: #f8fafc;
+  --accent: #2563eb;
+  --accent-secondary: #0d9488;
+  --border-color: rgba(15, 23, 42, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --glow-opacity: 0.04;
+  --grid-color: rgba(15, 23, 42, 0.015);
+}
+
+:root.dark {
+  --bg-app: #090d16;
+  --text-app: #f8fafc;
+  --text-muted: #94a3b8;
+  --brand-primary: #090d16;
+  --brand-secondary: #111827;
+  --accent: #3b82f6;
+  --accent-secondary: #00e0d3;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --card-bg: rgba(15, 23, 42, 0.45);
+  --glow-opacity: 0.12;
+  --grid-color: rgba(255, 255, 255, 0.015);
+}
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-card-bg: var(--card-bg);
+  --color-border-light: var(--border-color);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans transition-colors duration-300;
+    margin: 0;
+    color: var(--text-app);
+    background-color: var(--bg-app);
+    background-image:
+      radial-gradient(at 0% 0%, var(--accent-secondary) var(--glow-opacity), transparent 50%),
+      radial-gradient(at 100% 100%, var(--accent) var(--glow-opacity), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-extrabold tracking-tight;
+    color: var(--text-app);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+    color: var(--text-app);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .cyber-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  }
+
+  .text-gradient-neon {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-accent-secondary;
+  }
+
+  .glass-panel {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--border-color);
+    border-radius: 32px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04);
+  }
+
+  .cyber-glow-hover {
+    @apply transition-all duration-700 ease-out hover:border-accent/40;
+  }
+}
