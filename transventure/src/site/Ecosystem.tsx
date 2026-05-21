@@ -19,10 +19,10 @@ export default function Ecosystem() {
       {/* Tab Switcher */}
       <section className="pt-12 pb-6 bg-brand-primary relative z-10">
         <div className="max-w-[1500px] mx-auto px-6 md:px-12">
-          <div className="flex border-b border-slate-200 dark:border-white/10">
+          <div className="flex border-b border-border">
             <button 
               onClick={() => setActiveTab('bfsi')}
-              className={`pb-4 px-6 text-sm font-bold uppercase tracking-[0.25em] transition-all relative cursor-pointer ${activeTab === 'bfsi' ? 'text-accent' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 hover:dark:text-white'}`}
+              className={`pb-4 px-6 text-sm font-bold uppercase tracking-[0.25em] transition-all relative cursor-pointer ${activeTab === 'bfsi' ? 'text-accent' : 'text-muted-foreground hover:text-foreground'}`}
             >
               BFSI Technology Ecosystem
               {activeTab === 'bfsi' && (
@@ -31,7 +31,7 @@ export default function Ecosystem() {
             </button>
             <button 
               onClick={() => setActiveTab('manufacturing')}
-              className={`pb-4 px-6 text-sm font-bold uppercase tracking-[0.25em] transition-all relative cursor-pointer ${activeTab === 'manufacturing' ? 'text-accent' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 hover:dark:text-white'}`}
+              className={`pb-4 px-6 text-sm font-bold uppercase tracking-[0.25em] transition-all relative cursor-pointer ${activeTab === 'manufacturing' ? 'text-accent' : 'text-muted-foreground hover:text-foreground'}`}
             >
               Manufacturing Data Ecosystem
               {activeTab === 'manufacturing' && (
@@ -60,15 +60,15 @@ export default function Ecosystem() {
                   <div className="lg:col-span-5 space-y-6">
                     <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent block">Financial Security</span>
                     <h2 className="text-4xl md:text-5xl font-display font-medium italic leading-tight">Key Solutions for BFSI.</h2>
-                    <p className="text-lg text-slate-650 dark:text-slate-400 leading-relaxed font-light">
+                    <p className="text-lg text-muted-foreground leading-relaxed font-light">
                       The BFSI sector demands cutting-edge technology to meet growing needs in digital banking, regulatory compliance, back-office automation, payment systems, fraud risk management, and AI/ML applications.
                     </p>
-                    <p className="text-md text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+                    <p className="text-md text-muted-foreground leading-relaxed font-light">
                       Our comprehensive suite—including Cloud, Databases, Networks, HRMS, DR Automation, and Testing Software, provides a robust ecosystem tailored for the unique challenges of BFSI.
                     </p>
                   </div>
                   
-                  <div className="lg:col-span-4 p-8 md:p-10 bg-slate-50/50 dark:bg-white/[0.01] rounded-3xl border border-slate-200 dark:border-white/[0.03] grid grid-cols-1 gap-6">
+                  <div className="lg:col-span-4 p-8 md:p-10 bg-secondary/50 rounded-3xl border border-border grid grid-cols-1 gap-6">
                     {[
                       { title: "Digital Banking", desc: "Solutions for online banking, mobile apps, and secure digital transactions." },
                       { title: "Regulatory Compliance", desc: "Tools to streamline compliance processes and manage audit trails in real time." },
@@ -76,17 +76,17 @@ export default function Ecosystem() {
                       { title: "Fraud Risk Management", desc: "Real-time analytics to detect and prevent fraud, reducing exposure." }
                     ].map((item, idx) => (
                       <div key={idx} className="space-y-2">
-                        <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                        <h4 className="text-sm font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-accent rounded-full" />
                           {item.title}
                         </h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">{item.desc}</p>
+                        <p className="text-xs text-muted-foreground font-light leading-relaxed">{item.desc}</p>
                       </div>
                     ))}
                   </div>
 
                   <div className="lg:col-span-3 flex justify-center items-center">
-                    <div className="glass-panel p-6 overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 hover:border-accent/30 transition-all duration-700 hover:scale-[1.02] bg-white dark:bg-slate-900/50 shadow-md">
+                    <div className="glass-panel p-6 overflow-hidden rounded-3xl border border-border hover:border-accent/30 transition-all duration-700 hover:scale-[1.02] bg-card shadow-md">
                       <img 
                         src="/images/BFSI.png" 
                         alt="BFSI Ecosystem Diagram" 
@@ -99,7 +99,7 @@ export default function Ecosystem() {
             </section>
 
             {/* BFSI Offering Grid */}
-            <section className="py-16 md:py-24 border-y border-slate-200 dark:border-white/10 bg-slate-50/10 dark:bg-white/[0.005]">
+            <section className="py-16 md:py-24 border-y border-border bg-secondary/40">
               <div className="max-w-[1500px] mx-auto px-6 md:px-12">
                 <div className="mb-20 text-center max-w-xl mx-auto">
                   <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent block mb-4">Discovery to execution</span>
@@ -115,10 +115,10 @@ export default function Ecosystem() {
                     { title: "Cloud & DR Automation", desc: "Cloud-based solutions for flexible scaling and disaster recovery (DR) automation to safeguard against operational disruptions." },
                     { title: "AI/ML Integration", desc: "Integration of AI and machine learning for predictive analytics, credit scoring, and personalized banking experiences." }
                   ].map((sol, idx) => (
-                    <div key={idx} className="p-8 bg-brand-primary border border-slate-200 dark:border-white/[0.03] rounded-3xl hover:border-slate-900 hover:dark:border-white transition-all duration-700">
+                    <div key={idx} className="p-8 bg-brand-primary border border-border rounded-3xl hover:border-accent/40 transition-all duration-700">
                       <span className="text-xs font-mono font-bold text-accent block mb-4">0{idx+1} //</span>
-                      <h4 className="text-xl font-display font-medium text-slate-900 dark:text-white mb-3">{sol.title}</h4>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-light">{sol.desc}</p>
+                      <h4 className="text-xl font-display font-medium text-foreground mb-3">{sol.title}</h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed font-light">{sol.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -141,15 +141,15 @@ export default function Ecosystem() {
                   <div className="lg:col-span-5 space-y-6">
                     <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent block">Industrial IoT</span>
                     <h2 className="text-4xl md:text-5xl font-display font-medium italic leading-tight">Key Solutions for Manufacturing.</h2>
-                    <p className="text-lg text-slate-650 dark:text-slate-400 leading-relaxed font-light">
+                    <p className="text-lg text-muted-foreground leading-relaxed font-light">
                       Our Manufacturing Data Solutions Ecosystem leverages industry-leading platforms—SAP, Snowflake, Databricks, and ServiceNow—to enable digital transformation.
                     </p>
-                    <p className="text-md text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+                    <p className="text-md text-muted-foreground leading-relaxed font-light">
                       From ERP integration and demand forecasting to data-driven quality assurance, our solutions empower manufacturers to streamline workflows and scale output.
                     </p>
                   </div>
                   
-                  <div className="lg:col-span-4 p-8 md:p-10 bg-slate-50/50 dark:bg-white/[0.01] rounded-3xl border border-slate-200 dark:border-white/[0.03] grid grid-cols-1 gap-6">
+                  <div className="lg:col-span-4 p-8 md:p-10 bg-secondary/50 rounded-3xl border border-border grid grid-cols-1 gap-6">
                     {[
                       { title: "Predictive Maintenance", desc: "Harness advanced analytics and ML to predict maintenance needs and reduce floor downtime." },
                       { title: "Supply Chain Traceability", desc: "End-to-end product lifecycle visibility for compliance and quality assurance." },
@@ -157,17 +157,17 @@ export default function Ecosystem() {
                       { title: "Cloud Data Architecture", desc: "Establish robust, high-performance data structures to centralize manufacturing data." }
                     ].map((item, idx) => (
                       <div key={idx} className="space-y-2">
-                        <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                        <h4 className="text-sm font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-accent rounded-full" />
                           {item.title}
                         </h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">{item.desc}</p>
+                        <p className="text-xs text-muted-foreground font-light leading-relaxed">{item.desc}</p>
                       </div>
                     ))}
                   </div>
 
                   <div className="lg:col-span-3 flex justify-center items-center">
-                    <div className="glass-panel p-6 overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 hover:border-accent/30 transition-all duration-700 hover:scale-[1.02] bg-white dark:bg-slate-900/50 shadow-md">
+                    <div className="glass-panel p-6 overflow-hidden rounded-3xl border border-border hover:border-accent/30 transition-all duration-700 hover:scale-[1.02] bg-card shadow-md">
                       <img 
                         src="/images/Manufacturing-removebg-preview.png" 
                         alt="Manufacturing Ecosystem Diagram" 
@@ -180,7 +180,7 @@ export default function Ecosystem() {
             </section>
 
             {/* Manufacturing Offering Grid */}
-            <section className="py-16 md:py-24 border-y border-slate-200 dark:border-white/10 bg-slate-50/10 dark:bg-white/[0.005]">
+            <section className="py-16 md:py-24 border-y border-border bg-secondary/40">
               <div className="max-w-[1500px] mx-auto px-6 md:px-12">
                 <div className="mb-20 text-center max-w-xl mx-auto">
                   <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent block mb-4">Core Architecture</span>
@@ -196,10 +196,10 @@ export default function Ecosystem() {
                     { title: "Dealer & Retailer Networks", desc: "Centralizes distributor and retailer data, supporting better regional distribution and shipping." },
                     { title: "Track & Trace Traceability", desc: "Ensures complete compliance and quality assurance across the full manufacturing product lifecycle." }
                   ].map((sol, idx) => (
-                    <div key={idx} className="p-8 bg-brand-primary border border-slate-200 dark:border-white/[0.03] rounded-3xl hover:border-slate-900 hover:dark:border-white transition-all duration-700">
+                    <div key={idx} className="p-8 bg-brand-primary border border-border rounded-3xl hover:border-accent/40 transition-all duration-700">
                       <span className="text-xs font-mono font-bold text-accent block mb-4">0{idx+1} //</span>
-                      <h4 className="text-xl font-display font-medium text-slate-900 dark:text-white mb-3">{sol.title}</h4>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-light">{sol.desc}</p>
+                      <h4 className="text-xl font-display font-medium text-foreground mb-3">{sol.title}</h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed font-light">{sol.desc}</p>
                     </div>
                   ))}
                 </div>

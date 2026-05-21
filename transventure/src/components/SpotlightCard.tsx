@@ -12,7 +12,7 @@ interface SpotlightCardProps {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({ 
   children, 
   className = '', 
-  glowColor = 'rgba(139, 92, 246, 0.18)', 
+  glowColor = 'rgba(29, 78, 216, 0.1)', 
   style = {} 
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative overflow-hidden rounded-[32px] border border-white/5 bg-[rgba(15,23,42,0.45)] backdrop-blur-2xl p-8 transition-all duration-500 ease-out hover:border-white/10 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-border bg-card/80 backdrop-blur-2xl p-8 shadow-[var(--shadow-soft)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-[var(--shadow-lift)] ${className}`}
       style={style}
     >
       {isHovered && (

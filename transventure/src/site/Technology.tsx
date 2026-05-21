@@ -9,6 +9,7 @@ interface TechItem {
   title: string;
   category: string;
   icon: any;
+  logo: string;
   overview: string;
   allianceValue: string;
   offerings: string[];
@@ -26,6 +27,7 @@ export default function Technology() {
       title: "SAP Enablement",
       category: "Enterprise Core",
       icon: Cpu,
+      logo: "/images/SAP.png",
       overview: "SAP is a leading enterprise software provider offering solutions to manage business operations and customer relations, enabling organizations to streamline workflows, integrate data, and drive complete digital transformation.",
       allianceValue: "As a SAP partner, we can take your operations to premium geographies other than India, from which corporate profitability increases multi-fold, supported by veteran scaling advisors.",
       offerings: [
@@ -53,6 +55,7 @@ export default function Technology() {
       title: "ServiceNow Orchestration",
       category: "Workflow Automation",
       icon: Layers,
+      logo: "/images/Service-Now.png",
       overview: "ServiceNow is a cloud-based platform designed to streamline IT service management, operations, and enterprise workflows. By automating processes, ServiceNow delivers premium experiences and optimizes infrastructure resource allocation.",
       allianceValue: "Deploy ServiceNow modules as standalone units or roll out the complete solution stack. Our partner network opens channels to high-profit cross-border delivery segments.",
       offerings: [
@@ -79,6 +82,7 @@ export default function Technology() {
       title: "Snowflake Data Cloud",
       category: "Data & Analytics",
       icon: Database,
+      logo: "/images/Snowflake.png",
       overview: "Snowflake is a leading cloud-based data platform that centralizes data storage, analytics, and sharing. It enables organizations to break data silos and drive analytics with near-zero management overhead.",
       allianceValue: "Unlock cross-border data strategy opportunities. Our network delivers Snowflake optimization blueprints to secure top-tier global enterprise accounts.",
       offerings: [
@@ -104,6 +108,7 @@ export default function Technology() {
       title: "Databricks Unified Analytics",
       category: "Data & Analytics",
       icon: Sliders,
+      logo: "/images/Databricks_Logo.png",
       overview: "Databricks is a unified, open analytics platform built on the Lakehouse architecture, combining the best features of data lakes and data warehouses for comprehensive data engineering and collaborative machine learning.",
       allianceValue: "Empower your technical teams with modern Lakehouse scaling frameworks. Our strategic tech corridor alignments bring top Databricks experts directly into your development teams.",
       offerings: [
@@ -129,6 +134,7 @@ export default function Technology() {
       title: "Cloud & Hyperscalers",
       category: "Infrastructure",
       icon: Globe,
+      logo: "/images/cloud.png",
       overview: "Comprehensive cloud migration and DevOps enablement across AWS, Microsoft Azure, and Google Cloud Platform (GCP). Structuring modern, resilient cloud topologies designed for high-availability enterprise services.",
       allianceValue: "Bridge legacy environments with cutting-edge hybrid cloud systems. We align your organization with certified hyperscaler architects to de-risk high-stakes infrastructure transitions.",
       offerings: [
@@ -154,6 +160,7 @@ export default function Technology() {
       title: "Operational Resiliency",
       category: "Risk & Governance",
       icon: Shield,
+      logo: "/images/Operational-resiliation-150x150.png",
       overview: "Operational Resiliency ensures your business can anticipate, absorb, adapt to, and recover from operational disruptions, safeguarding your brand reputation and regulatory standing during high-stress market anomalies.",
       allianceValue: "De-risk your corporate infrastructure. We bring robust resiliency models and specialized audit practices to ensure your enterprise stands shockproof against market volatility.",
       offerings: [
@@ -204,6 +211,7 @@ export default function Technology() {
       title: "Unified HRMS",
       category: "Enterprise Core",
       icon: Users,
+      logo: "/images/human-resources-removebg-preview-e1734610457804.png",
       overview: "Modern HRMS integrations automate core human capital management, unifying employee onboarding, global payroll networks, benefits administration, and performance metrics under a singular digital platform.",
       allianceValue: "Empower your workforce through integrated software systems. We support B2B enterprise firms in deploying scaled HRMS hubs that enhance employee retention.",
       offerings: [
@@ -229,6 +237,7 @@ export default function Technology() {
       title: "Workday Enterprise",
       category: "Enterprise Core",
       icon: Sliders,
+      logo: "/images/Workday_Logo.png",
       overview: "Workday is a unified cloud platform for finance, HR, and planning, allowing organizations to adapt quickly to changing market environments by unifying employee data and financial metrics.",
       allianceValue: "Scale your corporate back-office on institutional software. We align your leadership with certified Workday architects to assure a seamless transition of core records.",
       offerings: [
@@ -254,6 +263,7 @@ export default function Technology() {
       title: "Salesforce CRM",
       category: "Workflow Automation",
       icon: Code,
+      logo: "/images/Salesforce.png",
       overview: "Salesforce is the world's leading Customer Relationship Management platform, providing unified customer profiles across sales, service, marketing, and commerce departments to drive revenue growth.",
       allianceValue: "Accelerate your customer pipelines. We partner with Salesforce engineering groups to build custom, high-converting customer touchpoints.",
       offerings: [
@@ -317,21 +327,21 @@ export default function Technology() {
         <div className="grid lg:grid-cols-[1fr,3fr] gap-12 items-start">
           
           {/* Left Navigation Rail */}
-          <div className="space-y-2 bg-slate-50/50 dark:bg-white/[0.01] border border-slate-200 dark:border-white/[0.03] p-6 rounded-3xl backdrop-blur-xl">
-            <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400 block mb-4 px-2">Tech Capabilities</span>
+          <div className="space-y-2 bg-secondary/50 border border-border p-6 rounded-3xl backdrop-blur-xl">
+            <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-muted-foreground block mb-4 px-2">Tech Capabilities</span>
             {technologies.map((t) => {
               const Icon = t.icon;
               return (
                 <button
                   key={t.id}
                   onClick={() => setActiveTech(t.id)}
-                  className={`w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all cursor-pointer ${activeTech === t.id ? 'bg-slate-900/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-accent font-bold' : 'border border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 hover:dark:text-white'}`}
+                  className={`w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all cursor-pointer ${activeTech === t.id ? 'bg-secondary/60 border border-border text-accent font-bold' : 'border border-transparent text-muted-foreground hover:text-foreground'}`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon size={14} className={activeTech === t.id ? 'text-accent' : 'text-slate-500 dark:text-slate-400'} />
+                    <Icon size={14} className={activeTech === t.id ? 'text-accent' : 'text-muted-foreground'} />
                     <span className="text-[10px] font-bold uppercase tracking-wider">{t.title.split(' ')[0]}</span>
                   </div>
-                  <ChevronRight size={10} className={`transition-transform ${activeTech === t.id ? 'rotate-90 text-accent' : 'text-slate-400'}`} />
+                  <ChevronRight size={10} className={`transition-transform ${activeTech === t.id ? 'rotate-90 text-accent' : 'text-muted-foreground'}`} />
                 </button>
               );
             })}
@@ -349,22 +359,22 @@ export default function Technology() {
                 className="space-y-12"
               >
                 {/* Header card */}
-                <div className="p-8 md:p-12 bg-slate-50/50 dark:bg-white/[0.01] border border-slate-200 dark:border-white/[0.03] rounded-3xl relative overflow-hidden">
-                  <div className="absolute top-8 right-8 text-7xl font-bold font-mono text-slate-900/5 dark:text-white/5 pointer-events-none">
+                <div className="p-8 md:p-12 bg-secondary/50 border border-border rounded-3xl relative overflow-hidden">
+                  <div className="absolute top-8 right-8 text-7xl font-bold font-mono text-foreground/5 pointer-events-none">
                     {activeTechData.title.split(' ')[0].toUpperCase()}
                   </div>
                   <span className="text-[9px] font-bold uppercase tracking-[0.25em] px-2.5 py-1 rounded bg-accent/10 text-accent border border-accent/20 w-max block mb-4">
                     {activeTechData.category}
                   </span>
-                  <h3 className="text-3xl md:text-5xl font-display font-medium italic text-slate-900 dark:text-white mb-6 flex items-center gap-4">
+                  <h3 className="text-3xl md:text-5xl font-display font-medium italic text-foreground mb-6 flex items-center gap-4">
                     <ActiveIcon className="text-accent" size={32} />
                     {activeTechData.title}
                   </h3>
-                  <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-light">
+                  <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-light">
                     {activeTechData.overview}
                   </p>
-                  <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/10">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-2">Partner Alliance Value:</h4>
+                  <div className="mt-8 pt-6 border-t border-border">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-2">Partner Alliance Value:</h4>
                     <p className="text-sm text-accent leading-relaxed italic font-light">
                       {activeTechData.allianceValue}
                     </p>
@@ -374,15 +384,15 @@ export default function Technology() {
                 {/* Offerings & Solutions Grid */}
                 <div className="grid md:grid-cols-2 gap-8">
                   {/* Offerings */}
-                  <div className="p-8 bg-slate-50/20 dark:bg-[#090d16]/30 border border-slate-200 dark:border-white/[0.03] rounded-3xl">
-                    <h4 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/10 pb-4 mb-6">Our Ecosystem Offering</h4>
+                  <div className="p-8 bg-secondary/30 border border-border rounded-3xl">
+                    <h4 className="text-lg font-bold uppercase tracking-wider text-foreground border-b border-border pb-4 mb-6">Our Ecosystem Offering</h4>
                     <ul className="space-y-6">
                       {activeTechData.offerings.map((item, i) => (
                         <li key={i} className="flex gap-3">
                           <CheckCircle className="text-accent shrink-0 mt-0.5" size={14} />
                           <div>
-                            <span className="text-sm text-slate-900 dark:text-white font-bold block mb-1">{item.split(':')[0]}</span>
-                            <span className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">{item.split(':')[1]}</span>
+                            <span className="text-sm text-foreground font-bold block mb-1">{item.split(':')[0]}</span>
+                            <span className="text-xs text-muted-foreground font-light leading-relaxed">{item.split(':')[1]}</span>
                           </div>
                         </li>
                       ))}
@@ -390,17 +400,17 @@ export default function Technology() {
                   </div>
 
                   {/* Solutions */}
-                  <div className="p-8 bg-slate-50/20 dark:bg-[#090d16]/30 border border-slate-200 dark:border-white/[0.03] rounded-3xl">
-                    <h4 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/10 pb-4 mb-6">Key Solutions & Modules</h4>
+                  <div className="p-8 bg-secondary/30 border border-border rounded-3xl">
+                    <h4 className="text-lg font-bold uppercase tracking-wider text-foreground border-b border-border pb-4 mb-6">Key Solutions & Modules</h4>
                     <ul className="space-y-6">
                       {activeTechData.keySolutions.map((item, i) => (
                         <li key={i} className="flex gap-3">
-                          <div className="w-5 h-5 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                          <div className="w-5 h-5 rounded-full bg-secondary/60 border border-border flex items-center justify-center shrink-0 mt-0.5">
                             <span className="text-[10px] font-mono font-bold text-accent">{i+1}</span>
                           </div>
                           <div>
-                            <span className="text-sm text-slate-900 dark:text-white font-bold block mb-1">{item.split('–')[0]}</span>
-                            <span className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">{item.split('–')[1]}</span>
+                            <span className="text-sm text-foreground font-bold block mb-1">{item.split('–')[0]}</span>
+                            <span className="text-xs text-muted-foreground font-light leading-relaxed">{item.split('–')[1]}</span>
                           </div>
                         </li>
                       ))}
@@ -411,27 +421,27 @@ export default function Technology() {
                 {/* Advantages & Industries */}
                 <div className="grid md:grid-cols-3 gap-8">
                   {/* Advantages */}
-                  <div className="md:col-span-2 p-8 bg-slate-50/20 dark:bg-white/[0.005] border border-slate-200 dark:border-white/[0.02] rounded-3xl">
-                    <h4 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/10 pb-4 mb-6">Advantages & Benefits</h4>
+                  <div className="md:col-span-2 p-8 bg-secondary/30 border border-border rounded-3xl">
+                    <h4 className="text-lg font-bold uppercase tracking-wider text-foreground border-b border-border pb-4 mb-6">Advantages & Benefits</h4>
                     <div className="grid md:grid-cols-2 gap-6">
                       {activeTechData.advantages.map((adv, i) => (
                         <div key={i} className="space-y-1">
-                          <h5 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+                          <h5 className="text-sm font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
                             <span className="w-1.5 h-1.5 bg-accent rounded-full" />
                             {adv.split(':')[0]}
                           </h5>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">{adv.split(':')[1]}</p>
+                          <p className="text-xs text-muted-foreground font-light leading-relaxed">{adv.split(':')[1]}</p>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Industries */}
-                  <div className="p-8 bg-slate-50/20 dark:bg-[#090d16]/30 border border-slate-200 dark:border-white/[0.03] rounded-3xl">
-                    <h4 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/10 pb-4 mb-6">Industries Served</h4>
+                  <div className="p-8 bg-secondary/30 border border-border rounded-3xl">
+                    <h4 className="text-lg font-bold uppercase tracking-wider text-foreground border-b border-border pb-4 mb-6">Industries Served</h4>
                     <div className="flex flex-wrap gap-2">
                       {activeTechData.industries.map((ind, i) => (
-                        <span key={i} className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded bg-slate-900/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400">
+                        <span key={i} className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded bg-secondary/60 border border-border text-muted-foreground">
                           {ind}
                         </span>
                       ))}

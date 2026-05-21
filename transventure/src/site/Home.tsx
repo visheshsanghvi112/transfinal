@@ -3,7 +3,7 @@ import EcosystemLogos from '@/src/components/EcosystemLogos';
 import AboutSection from '@/src/components/AboutSection';
 import SolutionsSection from '@/src/components/SolutionsSection';
 import PlatformSection from '@/src/components/PlatformSection';
-import PitchEvaluator from '@/src/components/PitchEvaluator';
+import IntegrationHero from '@/src/components/ui/integration-hero';
 
 export default function HomePage() {
   return (
@@ -13,7 +13,7 @@ export default function HomePage() {
       <AboutSection />
       <PlatformSection />
       <SolutionsSection />
-      <PitchEvaluator />
+      <IntegrationHero />
     </>
   );
-}
+}

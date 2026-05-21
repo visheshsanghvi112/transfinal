@@ -2,105 +2,170 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { ShieldCheck, Eye, Target, MapPin, Phone, Mail } from 'lucide-react';
+import { ShieldCheck, Eye, Target, MapPin, Phone, Mail, Sparkles, Building, Landmark } from 'lucide-react';
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 md:py-32 bg-brand-primary overflow-hidden transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="order-2 lg:order-1"
-          >
-            <h4 className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-secondary font-black uppercase tracking-[0.2em] text-[10px] md:text-xs mb-4">Who We Are</h4>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 md:mb-8 leading-tight text-slate-900 dark:text-white">
-              A Specialized Advisory Firm for IT and Tech Impact
-            </h2>
-            <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-6 md:mb-8 leading-relaxed font-medium">
-              Trans-Venture is a specialized M&A and growth advisory firm for IT services and tech companies. We help founders unlock 10x growth through strategic partnerships, acquisitions, GCC setup, global expansion, and fundraising support. 
-            </p>
-            <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-8 md:mb-10 leading-relaxed font-semibold italic border-l-4 border-accent pl-6">
-              "We act as your co-founder on this journey, helping stabilize and scale operations to ensure long-term success."
-            </p>
+    <section id="about" className="py-20 md:py-28 bg-background overflow-hidden transition-colors duration-300">
+      <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16">
+        
+        {/* Section Header */}
+        <div className="mb-12 md:mb-16">
+          <p className="type-eyebrow mb-3 tracking-[0.3em]">Company Profile</p>
+          <h2 className="type-section">
+            Specialized Growth & M&A Advisory <br />
+            for Enterprise IT Leaders.
+          </h2>
+        </div>
 
-            <div className="space-y-6 md:space-y-8">
-              <div className="flex gap-4 md:gap-5">
-                <div className="bg-accent/10 p-3 rounded-xl shrink-0 h-fit">
-                  <Eye className="h-5 w-5 md:h-6 md:w-6 text-accent" />
+        {/* Bento Grid */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          
+          {/* Bento Card 1: Core Narrative (Left - Col Span 7) */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-8 md:p-10 rounded-2xl bg-secondary/30 border border-border backdrop-blur-xl flex flex-col justify-between h-full group"
+            >
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Our Positioning</span>
+                  <span className="h-px w-6 bg-border" />
                 </div>
-                <div>
-                  <h3 className="font-bold text-lg md:text-xl mb-1 text-slate-800 dark:text-white">Our Vision</h3>
-                  <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed font-medium">To transform India as an IT powerhouse by partnering in 10x growth of entrepreneurs through mentoring and expert support.</p>
+                <h3 className="text-2xl md:text-3xl font-serif font-light text-foreground leading-snug">
+                  We scale founders to become completely resilient in volatile tech markets.
+                </h3>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-light">
+                  Trans-Venture is a specialized growth and transaction advisory boutique for IT services and tech corporations. We partner closely with entrepreneurs, functioning as temporary co-founders to coordinate global capability centers, structure exit plans, and secure capital.
+                </p>
+                <div className="text-sm md:text-base text-foreground leading-relaxed font-medium italic border-l-2 border-border pl-6 bg-secondary/20 py-4 pr-4 rounded-r-xl">
+                  "We act as your corporate co-pilot, engineering stable business models to support double-digit growth multiples."
                 </div>
               </div>
-              <div className="flex gap-4 md:gap-5">
-                <div className="bg-accent/10 p-3 rounded-xl shrink-0 h-fit">
-                  <Target className="h-5 w-5 md:h-6 md:w-6 text-accent" />
+
+              {/* Vision and Mission Nodes */}
+              <div className="grid sm:grid-cols-2 gap-6 mt-8 pt-8 border-t border-border">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="p-2 bg-secondary rounded text-muted-foreground"><Eye size={16} /></div>
+                    <h4 className="text-sm font-bold text-foreground">Our Vision</h4>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    Transforming emerging markets into IT powerhouses by co-investing mentoring and resources in the growth of B2B founders.
+                  </p>
                 </div>
-                <div>
-                  <h3 className="font-bold text-lg md:text-xl mb-1 text-slate-800 dark:text-white">Our Mission</h3>
-                  <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed font-medium">To be a partner to enable you to achieve newer heights without worrying about the environment, making you shock proof.</p>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="p-2 bg-secondary rounded text-muted-foreground"><Target size={16} /></div>
+                    <h4 className="text-sm font-bold text-foreground">Our Mission</h4>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    Enabling executive teams to access global capitalization avenues without worrying about environmental disruptions.
+                  </p>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="order-1 lg:order-2 bg-brand-secondary rounded-[32px] md:rounded-[48px] p-8 md:p-12 lg:p-16 relative overflow-hidden shadow-sm border border-border-light transition-all duration-300"
-          >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            
-            <h3 className="text-2xl md:text-3xl font-extrabold mb-6 md:mb-8 text-slate-800 dark:text-white">Value System</h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-8 md:mb-10 leading-relaxed font-semibold">
-              We are the business Transformation Architects. We help entrepreneurs transform their businesses so as to achieve faster and sustainable growth.
-            </p>
+          {/* Bento Card 2: Value System (Right - Col Span 5) */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-8 md:p-10 rounded-2xl bg-card/80 border border-border shadow-[var(--shadow-soft)] backdrop-blur-xl flex flex-col justify-between h-full group"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Capability Spectrum</span>
+                  <Sparkles size={14} className="text-muted-foreground" />
+                </div>
+                <h3 className="text-xl md:text-2xl font-serif font-light text-foreground mb-4">Transformation Core</h3>
+                <p className="text-xs md:text-sm text-muted-foreground leading-relaxed font-light mb-6">
+                  We deploy structured frameworks across six execution vectors to optimize long-term promoter exits.
+                </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-              {[
-                'Strategic Advisory',
-                'Technology Enablement',
-                'Global Expansion',
-                'Investor Access',
-                'Fundraising Support',
-                'M&A Strategy'
-              ].map((val) => (
-                <div key={val} className="flex items-center gap-3 bg-brand-primary p-4 rounded-2xl shadow-sm border border-border-light hover:border-accent/30 transition-all duration-300">
-                  <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-green-500 shrink-0" />
-                  <span className="text-xs md:text-sm font-bold text-slate-800 dark:text-white">{val}</span>
-                </div>
-              ))}
-            </div>
-
-            <div id="contact" className="mt-10 md:mt-16 pt-10 md:pt-16 border-t border-border-light">
-              <h4 className="font-bold mb-6 md:mb-8 text-lg font-display uppercase tracking-widest text-slate-400">Reach Out</h4>
-              <div className="space-y-4 md:space-y-6">
-                <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400 group">
-                  <div className="bg-brand-primary p-2.5 rounded-lg shadow-sm border border-border-light group-hover:text-accent transition-colors">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <span className="text-sm md:text-base font-semibold">Mumbai, Maharashtra</span>
-                </div>
-                <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400 group">
-                  <div className="bg-brand-primary p-2.5 rounded-lg shadow-sm border border-border-light group-hover:text-accent transition-colors">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <span className="text-sm md:text-base font-bold">+91 77380 81878</span>
-                </div>
-                <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400 group">
-                  <div className="bg-brand-primary p-2.5 rounded-lg shadow-sm border border-border-light group-hover:text-accent transition-colors">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <span className="text-sm md:text-base font-bold">alliance@trans-venture.in</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    { title: 'Strategic Advisory', desc: 'Exit planning support' },
+                    { title: 'Tech Enablement', desc: 'Alliance architectures' },
+                    { title: 'Global Expansion', desc: 'Offshore scaling hubs' },
+                    { title: 'Investor Access', desc: 'Growth syndicate access' },
+                    { title: 'IPO Readiness', desc: 'S-1 audit preparedness' },
+                    { title: 'M&A Strategy', desc: 'Accretive model design' }
+                  ].map((val) => (
+                    <div 
+                      key={val.title} 
+                      className="flex gap-2.5 bg-background p-3 rounded-xl border border-border hover:border-accent/30 transition-all duration-300 shadow-sm"
+                    >
+                      <ShieldCheck className="h-4 w-4 text-accent-secondary shrink-0 mt-0.5" />
+                      <div>
+                        <span className="text-xs font-bold text-foreground block">{val.title}</span>
+                        <span className="text-[9px] text-muted-foreground font-bold block">{val.desc}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
-          </motion.div>
+
+              {/* Stat Nodes */}
+              <div className="mt-8 pt-6 border-t border-border grid grid-cols-2 gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-secondary rounded border border-border text-muted-foreground"><Building size={16} /></div>
+                  <div>
+                    <span className="text-[10px] text-muted-foreground font-bold uppercase block">Headquarters</span>
+                    <span className="text-xs font-bold text-foreground">Mumbai, IN</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-secondary rounded border border-border text-muted-foreground"><Landmark size={16} /></div>
+                  <div>
+                    <span className="text-[10px] text-muted-foreground font-bold uppercase block">Deal Corridor</span>
+                    <span className="text-xs font-bold text-foreground">London / Global</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Bento Card 3: Reach Out Terminal (Full Width - Col Span 12) */}
+          <div className="lg:col-span-12">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-8 rounded-2xl bg-card/80 border border-border shadow-[var(--shadow-soft)] backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-8 group"
+            >
+              <div className="space-y-2 max-w-xl text-center md:text-left">
+                <span className="text-[10px] font-bold text-accent-tertiary uppercase tracking-widest block">Advisory Engagement</span>
+                <h4 className="text-xl font-bold font-serif text-foreground">Ready to initiate strategic evaluation?</h4>
+                <p className="text-xs text-muted-foreground font-light leading-relaxed">
+                  Connect with our Transaction Execution Desk directly. All mandates are subject to compliance verification and confidentiality agreements.
+                </p>
+              </div>
+
+              {/* Action Contact Items */}
+              <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto shrink-0">
+                <div className="flex items-center gap-3 bg-background p-4 rounded-2xl border border-border shadow-sm min-w-[200px]">
+                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent"><Mail size={16} /></div>
+                  <div>
+                    <span className="text-[9px] text-muted-foreground font-bold uppercase block">Secure Email</span>
+                    <span className="text-xs font-bold text-foreground">alliance@trans-venture.in</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 bg-background p-4 rounded-2xl border border-border shadow-sm min-w-[200px]">
+                  <div className="p-2.5 bg-accent-secondary/10 rounded-xl text-accent-secondary"><Phone size={16} /></div>
+                  <div>
+                    <span className="text-[9px] text-muted-foreground font-bold uppercase block">Deal Desk Call</span>
+                    <span className="text-xs font-bold text-foreground">+91 77380 81878</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
         </div>
       </div>
     </section>

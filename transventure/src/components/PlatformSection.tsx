@@ -39,7 +39,7 @@ export default function PlatformSection() {
         <div className="relative w-full h-full p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-6">
             <span className="text-[10px] font-mono tracking-widest text-accent uppercase">M&A Synergy Matrix</span>
-            <span className="text-[10px] font-mono bg-green-500/10 text-green-500 px-2 py-0.5 rounded">Active Mandates</span>
+            <span className="text-[10px] font-mono bg-accent-secondary/10 text-accent-secondary px-2 py-0.5 rounded">Active Mandates</span>
           </div>
           <div className="space-y-4">
             <div className="bg-brand-primary p-4 rounded-xl border border-border-light flex items-center justify-between">
@@ -47,7 +47,7 @@ export default function PlatformSection() {
                 <div className="p-2 bg-accent/10 rounded-lg text-accent"><Briefcase size={16} /></div>
                 <div>
                   <h4 className="text-xs font-bold">Project Alpha Exit</h4>
-                  <p className="text-[10px] text-slate-500">Tech Services Sell-side</p>
+                  <p className="text-[10px] text-muted-foreground">Tech Services Sell-side</p>
                 </div>
               </div>
               <span className="text-xs font-bold">$120M</span>
@@ -57,13 +57,13 @@ export default function PlatformSection() {
                 <div className="p-2 bg-accent-secondary/10 rounded-lg text-accent-secondary"><Network size={16} /></div>
                 <div>
                   <h4 className="text-xs font-bold">GCC Synergy Hub</h4>
-                  <p className="text-[10px] text-slate-500">Infrastructure Integration</p>
+                  <p className="text-[10px] text-muted-foreground">Infrastructure Integration</p>
                 </div>
               </div>
-              <span className="text-xs font-mono text-green-500 font-bold">14.2% Premium</span>
+              <span className="text-xs font-mono text-accent-secondary font-bold">14.2% Premium</span>
             </div>
           </div>
-          <div className="mt-6 pt-4 border-t border-border-light flex items-center justify-between text-[10px] text-slate-500">
+          <div className="mt-6 pt-4 border-t border-border-light flex items-center justify-between text-[10px] text-muted-foreground">
             <span>Telemetry: Secure M&A Board</span>
             <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
           </div>
@@ -87,23 +87,23 @@ export default function PlatformSection() {
         <div className="relative w-full h-full p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <span className="text-[10px] font-mono tracking-widest text-accent uppercase">Revenue Telemetry</span>
-            <span className="text-[10px] font-mono text-slate-500">12 Month Target</span>
+            <span className="text-[10px] font-mono text-muted-foreground">12 Month Target</span>
           </div>
           <div className="flex-grow flex items-end gap-2 h-36">
             {[30, 45, 35, 60, 55, 75, 90, 85, 100].map((val, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
                 <div 
-                  className={`w-full rounded-t-sm transition-all duration-1000 bg-gradient-to-t ${i === 8 ? 'from-accent to-accent-secondary' : 'from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-700'}`}
+                  className={`w-full rounded-t-sm transition-all duration-1000 ${i === 8 ? 'chart-bar-active' : 'chart-bar'}`}
                   style={{ height: `${val}%` }}
                 />
-                <span className="text-[8px] font-mono text-slate-400">M{i+1}</span>
+                <span className="text-[8px] font-mono text-muted-foreground">M{i+1}</span>
               </div>
             ))}
           </div>
           <div className="mt-4 pt-4 border-t border-border-light flex justify-between items-center">
             <div className="flex items-center gap-2">
-              <TrendingUp size={12} className="text-green-500" />
-              <span className="text-xs font-bold text-slate-900 dark:text-white">+10x Scale Factor</span>
+              <TrendingUp size={12} className="text-accent-secondary" />
+              <span className="text-xs font-bold text-foreground">+10x Scale Factor</span>
             </div>
             <span className="text-[9px] font-mono bg-accent/10 text-accent px-2 py-0.5 rounded">Real-time projections</span>
           </div>
@@ -127,19 +127,19 @@ export default function PlatformSection() {
         <div className="relative w-full h-full p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <span className="text-[10px] font-mono tracking-widest text-accent uppercase">GCC Delivery Blueprint</span>
-            <div className="flex items-center gap-1.5"><Globe2 size={10} className="text-green-500" /><span className="text-[9px] font-mono text-green-500">Online</span></div>
+            <div className="flex items-center gap-1.5"><Globe2 size={10} className="text-accent-secondary" /><span className="text-[9px] font-mono text-accent-secondary">Online</span></div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-brand-primary p-4 rounded-xl border border-border-light text-center">
-              <span className="text-[9px] text-slate-500 font-bold block uppercase mb-1">Operational Capacity</span>
-              <span className="text-xl font-extrabold text-slate-900 dark:text-white font-mono">99.8%</span>
+              <span className="text-[9px] text-muted-foreground font-bold block uppercase mb-1">Operational Capacity</span>
+              <span className="text-xl font-extrabold text-foreground font-mono">99.8%</span>
             </div>
             <div className="bg-brand-primary p-4 rounded-xl border border-border-light text-center">
-              <span className="text-[9px] text-slate-500 font-bold block uppercase mb-1">Offshore Talent Pool</span>
-              <span className="text-xl font-extrabold text-slate-900 dark:text-white font-mono">1,200+</span>
+              <span className="text-[9px] text-muted-foreground font-bold block uppercase mb-1">Offshore Talent Pool</span>
+              <span className="text-xl font-extrabold text-foreground font-mono">1,200+</span>
             </div>
           </div>
-          <div className="mt-4 pt-4 border-t border-border-light flex items-center justify-between text-[10px] text-slate-500">
+          <div className="mt-4 pt-4 border-t border-border-light flex items-center justify-between text-[10px] text-muted-foreground">
             <span>Location: Bangalore / Mumbai Hubs</span>
             <span className="text-accent font-bold">Standard SLA</span>
           </div>
@@ -167,12 +167,12 @@ export default function PlatformSection() {
           </div>
           <div className="grid grid-cols-4 gap-2 items-center justify-items-center bg-brand-primary p-4 rounded-xl border border-border-light">
             {['/images/SAP.png', '/images/databricks.png', '/images/Snowflake.png', '/images/Salesforce.png'].map((src, idx) => (
-              <div key={idx} className="h-10 w-full flex items-center justify-center filter grayscale dark:invert hover:grayscale-0 hover:dark:invert-0 transition-all p-1">
+              <div key={idx} className="h-10 w-full flex items-center justify-center filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 dark:brightness-110 transition-all p-1">
                 <img src={src} alt="partner" className="max-h-full max-w-full object-contain" />
               </div>
             ))}
           </div>
-          <div className="mt-4 pt-4 border-t border-border-light flex items-center justify-between text-[10px] text-slate-500">
+          <div className="mt-4 pt-4 border-t border-border-light flex items-center justify-between text-[10px] text-muted-foreground">
             <span>Hyperscaler & OEM Connect</span>
             <Cpu size={12} className="text-accent" />
           </div>
@@ -188,12 +188,12 @@ export default function PlatformSection() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-mono uppercase font-black text-accent tracking-[0.25em] mb-4 block leading-none">
-            THE TRANS-VENTURE PLATFORM
+          <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-[0.3em] mb-4 block leading-none">
+            The Trans-Venture Platform
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white uppercase leading-tight font-display tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-serif font-light text-foreground leading-[1.1] tracking-tight">
             Build and execute growth, <br />
-            fundraising and AI on your terms
+            fundraising and partnerships
           </h2>
         </div>
 
@@ -207,8 +207,8 @@ export default function PlatformSection() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-6 py-3 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer duration-300 ${
                   isSelected
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-md'
-                    : 'bg-brand-primary text-slate-500 hover:text-slate-800 dark:text-white/60 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 border border-border-light'
+                    ? 'bg-primary text-primary-foreground shadow-md'
+                    : 'bg-brand-primary text-muted-foreground hover:text-foreground hover:bg-secondary border border-border-light'
                 }`}
               >
                 {tab.name}
@@ -230,13 +230,13 @@ export default function PlatformSection() {
             >
               {/* Left Column: Platform Details */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <span className="text-[10px] font-mono tracking-widest text-accent font-black uppercase mb-4 block">
+                <span className="text-[10px] tracking-widest text-muted-foreground font-bold uppercase mb-4 block">
                   {activeTabContent.tag}
                 </span>
-                <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight uppercase font-display mb-6">
+                <h3 className="text-2xl md:text-3xl font-serif font-light text-foreground leading-tight mb-6">
                   {activeTabContent.title}
                 </h3>
-                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8 font-semibold">
+                <p className="text-muted-foreground text-sm leading-relaxed mb-8 font-light">
                   {activeTabContent.desc}
                 </p>
 
@@ -244,15 +244,15 @@ export default function PlatformSection() {
                 <div className="space-y-4 mb-10">
                   {activeTabContent.features.map((feat, idx) => (
                     <div key={idx} className="flex items-center gap-3">
-                      <CheckCircle2 size={16} className="text-green-500 shrink-0" />
-                      <span className="text-xs font-bold text-slate-800 dark:text-white">{feat}</span>
+                      <CheckCircle2 size={16} className="text-accent-secondary shrink-0" />
+                      <span className="text-xs font-bold text-foreground">{feat}</span>
                     </div>
                   ))}
                 </div>
 
                 <Link
                   href={activeTabContent.ctaHref}
-                  className="inline-flex items-center gap-2 text-accent font-bold text-xs uppercase tracking-widest hover:gap-3.5 transition-all group w-fit cursor-pointer"
+                  className="inline-flex items-center gap-2 text-foreground font-bold text-xs uppercase tracking-widest hover:gap-3.5 transition-all group w-fit cursor-pointer"
                 >
                   {activeTabContent.ctaText}
                   <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform" />
@@ -261,7 +261,7 @@ export default function PlatformSection() {
 
               {/* Right Column: High-fidelity Visual Display */}
               <div className="lg:col-span-6 flex items-stretch">
-                <SpotlightCard className="w-full flex-grow flex items-center justify-center overflow-hidden border border-border-light bg-brand-primary p-0 min-h-[300px]" glowColor="rgba(37, 99, 235, 0.05)">
+                <SpotlightCard className="w-full flex-grow flex items-center justify-center overflow-hidden border border-border-light bg-brand-primary p-0 min-h-[300px]" glowColor="rgba(29, 78, 216, 0.08)">
                   {activeTabContent.visual}
                 </SpotlightCard>
               </div>
@@ -272,3 +272,4 @@ export default function PlatformSection() {
     </section>
   );
 }
+

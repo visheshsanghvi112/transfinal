@@ -67,22 +67,22 @@ export default async function Page({ params }: PageProps) {
   const Icon = service.icon;
 
   return (
-    <div className="pt-24 min-h-screen bg-brand-primary text-slate-900 dark:text-white">
+    <div className="pt-24 min-h-screen bg-brand-primary text-foreground">
       <section className="py-24 md:py-32 border-b border-border-light bg-brand-secondary/60">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <p className="text-xs font-bold uppercase tracking-wider text-accent mb-4">Solutions</p>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight max-w-4xl">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-tight max-w-4xl">
               <SplitText text={service.title} />
             </h1>
-            <p className="mt-6 text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed font-normal">{service.tagline}</p>
+            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed font-normal">{service.tagline}</p>
           </div>
           <div className="lg:col-span-4">
             <div className="glass-panel p-8 flex items-start gap-5">
               <Icon className="h-10 w-10 text-accent shrink-0 mt-1" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-accent mb-2">Why this matters</p>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm font-normal">{service.description}</p>
+                <p className="text-muted-foreground leading-relaxed text-sm font-normal">{service.description}</p>
               </div>
             </div>
           </div>
@@ -92,15 +92,15 @@ export default async function Page({ params }: PageProps) {
       <section className="py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 glass-panel p-8 md:p-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-6">A focused advisory path for high-stakes decisions.</h2>
-            <p className="text-slate-500 dark:text-slate-400 leading-relaxed mb-8 text-sm font-normal">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">A focused advisory path for high-stakes decisions.</h2>
+            <p className="text-muted-foreground leading-relaxed mb-8 text-sm font-normal">
               The service combines strategic analysis, process design, and hands-on execution support. It is built to reduce friction and improve outcome quality.
             </p>
             <div className="grid md:grid-cols-3 gap-4">
               {service.highlights.map((item) => (
                 <div key={item} className="rounded-2xl border border-border-light bg-brand-primary p-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-accent mb-2">Priority</p>
-                  <p className="font-semibold text-slate-800 dark:text-slate-200 text-sm">{item}</p>
+                  <p className="font-semibold text-foreground text-sm">{item}</p>
                 </div>
               ))}
             </div>
@@ -108,28 +108,28 @@ export default async function Page({ params }: PageProps) {
 
           <div className="lg:col-span-4 glass-panel p-8 md:p-10">
             <p className="text-xs font-bold uppercase tracking-wider text-accent mb-4">Action</p>
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Start with a conversation.</h2>
-            <p className="text-slate-500 dark:text-slate-400 leading-relaxed mb-8 text-sm font-normal">
+            <h2 className="text-2xl font-bold text-foreground mb-4">Start with a conversation.</h2>
+            <p className="text-muted-foreground leading-relaxed mb-8 text-sm font-normal">
               We can pressure-test the mandate, define the shortest path to value, and agree on the operating model.
             </p>
-            <Link href="/contact-us" className="inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity">
+            <Link href="/contact-us" className="btn-brand">
               Talk to us <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-6 mt-16">
-          <h3 className="text-xl font-bold uppercase tracking-wider mb-6 text-slate-900 dark:text-white">Related mandates</h3>
+          <h3 className="text-xl font-bold uppercase tracking-wider mb-6 text-foreground">Related mandates</h3>
           <div className="grid md:grid-cols-3 gap-6">
             {Object.entries(serviceData)
               .filter(([key]) => key !== slug)
               .slice(0, 3)
               .map(([key, related]) => (
-                <Link key={key} href={`/solutions/${key}`} className="glass-panel p-6 hover:border-slate-350 dark:hover:border-white/20 transition-all duration-300 flex flex-col justify-between">
+                <Link key={key} href={`/solutions/${key}`} className="glass-panel p-6 hover:border-accent/30 transition-all duration-300 flex flex-col justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-accent mb-3">Related</p>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{related.title}</h3>
-                    <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm font-normal mb-6">{related.description}</p>
+                    <h3 className="text-xl font-bold text-foreground mb-3">{related.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm font-normal mb-6">{related.description}</p>
                   </div>
                   <span className="inline-flex items-center gap-2 text-accent font-semibold text-xs uppercase tracking-wider">
                     Explore <ChevronRight className="h-4 w-4" />

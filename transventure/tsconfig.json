@@ -28,7 +28,7 @@
       }
     ],
     "strict": false,
-    "incremental": true,
+    "incremental": false,
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "strictNullChecks": true

@@ -20,16 +20,16 @@ export default function StaffAugmentation() {
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-5 space-y-6">
               <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent block">Talent Acceleration</span>
-              <h2 className="text-4xl md:text-5xl font-display font-medium italic text-slate-900 dark:text-white leading-tight">AI-Powered Tech Hiring.</h2>
-              <p className="text-lg text-slate-655 dark:text-slate-400 leading-relaxed font-light">
+              <h2 className="text-4xl md:text-5xl font-display font-medium italic text-foreground leading-tight">AI-Powered Tech Hiring.</h2>
+              <p className="text-lg text-muted-foreground leading-relaxed font-light">
                 We're transforming tech hiring with a standardized and impartial interview platform that prioritizes instant hiring. Get guaranteed fair and objective assessments of each candidate.
               </p>
-              <p className="text-md text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+              <p className="text-md text-muted-foreground leading-relaxed font-light">
                 The most extensive bottleneck of the recruitment process is time. We help you solve such delays by accomplishing higher assessment results in significantly shorter periods, utilizing our advanced AI-enabled search engine.
               </p>
             </div>
             
-            <div className="lg:col-span-4 p-8 md:p-10 bg-slate-50/50 dark:bg-white/[0.01] rounded-3xl border border-slate-200 dark:border-white/[0.03] grid grid-cols-1 gap-6">
+            <div className="lg:col-span-4 p-8 md:p-10 bg-secondary/50 rounded-3xl border border-border grid grid-cols-1 gap-6">
               {[
                 { title: "Quick Turnaround", desc: "Avoid coordination delays due to candidate unavailability." },
                 { title: "Engineer Focused", desc: "Designed for giving the best interview experience to developers." },
@@ -38,14 +38,14 @@ export default function StaffAugmentation() {
               ].map((adv, idx) => (
                 <div key={idx} className="space-y-2">
                   <span className="text-accent font-mono font-bold text-sm block">0{idx+1} //</span>
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">{adv.title}</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">{adv.desc}</p>
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-foreground">{adv.title}</h4>
+                  <p className="text-xs text-muted-foreground font-light leading-relaxed">{adv.desc}</p>
                 </div>
               ))}
             </div>
 
             <div className="lg:col-span-3 flex justify-center items-center">
-              <div className="glass-panel p-6 overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 hover:border-accent/30 transition-all duration-700 hover:scale-[1.02] bg-white dark:bg-slate-900/50 shadow-md">
+              <div className="glass-panel p-6 overflow-hidden rounded-3xl border border-border hover:border-accent/30 transition-all duration-700 hover:scale-[1.02] bg-card shadow-md">
                 <img 
                   src="/images/sourcing_logo-removebg-preview.png" 
                   alt="Talent Sourcing Diagram" 
@@ -58,7 +58,7 @@ export default function StaffAugmentation() {
       </section>
 
       {/* Sourcing Platform Offerings */}
-      <section className="py-20 md:py-32 border-y border-slate-200 dark:border-white/10 bg-slate-50/10 dark:bg-white/[0.005]">
+      <section className="py-20 md:py-32 border-y border-border bg-secondary/40">
         <div className="max-w-[1500px] mx-auto px-6 md:px-12">
           <div className="mb-20 text-center max-w-xl mx-auto">
             <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent block mb-4">Feature Grid</span>
@@ -110,12 +110,12 @@ export default function StaffAugmentation() {
             ].map((sol, idx) => {
               const Icon = sol.icon;
               return (
-                <div key={idx} className="p-8 bg-brand-primary border border-slate-200 dark:border-white/[0.03] rounded-2xl hover:border-slate-900 hover:dark:border-white transition-all duration-700">
-                  <div className="w-10 h-10 bg-slate-50 dark:bg-white/5 rounded-xl flex items-center justify-center mb-6 border border-slate-200 dark:border-white/10">
+                <div key={idx} className="p-8 bg-brand-primary border border-border rounded-2xl hover:border-accent/40 transition-all duration-700">
+                  <div className="w-10 h-10 bg-secondary/60 rounded-xl flex items-center justify-center mb-6 border border-border">
                     <Icon className="text-accent" size={16} />
                   </div>
-                  <h3 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">{sol.title}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-light">{sol.desc}</p>
+                  <h3 className="text-lg font-bold uppercase tracking-wider text-foreground mb-3">{sol.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed font-light">{sol.desc}</p>
                 </div>
               );
             })}

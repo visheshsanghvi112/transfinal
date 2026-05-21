@@ -45,23 +45,18 @@ export default function Navbar() {
 
   // Corporate light/dark state
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    }
-    return 'dark'; // Default premium dark
+    if (typeof window === 'undefined') return 'light';
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
+    const isDark = theme === 'dark';
+    root.classList.toggle('dark', isDark);
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    localStorage.setItem('theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {
@@ -82,19 +77,26 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-16 md:h-20 flex items-center px-6 md:px-12 lg:px-16
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-16 md:h-20 flex items-center px-6 md:px-12 lg:px-16
         ${isScrolled 
-          ? 'bg-white/95 dark:bg-brand-primary/95 backdrop-blur-xl border-b border-border-light shadow-sm' 
-          : 'bg-white/40 dark:bg-brand-primary/45 backdrop-blur-md border-b border-border-light/10'}`}
+          ? 'bg-background/92 backdrop-blur-2xl border-b border-border shadow-sm' 
+          : 'bg-background/72 backdrop-blur-xl border-b border-border/60'}`}
     >
       <nav className="w-full max-w-[1800px] mx-auto flex justify-between items-center h-full">
         {/* Left: Logo */}
         <Link href="/" className="flex items-center group shrink-0 relative z-[70] py-1">
+          {/* Light mode logo */}
           <img 
             src="/logo.png" 
             alt="Trans-Venture Logo" 
-            className="h-10 md:h-12 object-contain w-auto transition-transform duration-500 group-hover:scale-[1.01] dark:brightness-110" 
+            className="h-10 md:h-12 object-contain w-auto transition-transform duration-500 group-hover:scale-[1.01] block dark:hidden" 
+          />
+          {/* Dark mode logo */}
+          <img 
+            src="/logo-dark.png" 
+            alt="Trans-Venture Logo" 
+            className="h-10 md:h-12 object-contain w-auto transition-transform duration-500 group-hover:scale-[1.01] hidden dark:block" 
           />
         </Link>
 
@@ -110,14 +112,14 @@ export default function Navbar() {
               <Link
                 href={item.href}
                 className={`
-                  text-[13px] font-semibold tracking-wide transition-all duration-300 relative group py-6
+                  text-[13px] font-semibold tracking-wide transition-colors duration-200 relative group py-6
                   ${pathname === item.href 
-                    ? 'text-slate-900 dark:text-white' 
-                    : 'text-slate-500 dark:text-white/60 hover:text-slate-900 hover:dark:text-white'}
+                    ? 'text-primary' 
+                    : 'text-muted-foreground hover:text-foreground'}
                 `}
               >
                 {item.name}
-                <span className={`absolute bottom-2 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full ${pathname === item.href ? 'w-full' : ''}`} />
+                <span className={`absolute bottom-2 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full ${pathname === item.href ? 'w-full' : ''}`} />
               </Link>
 
               {/* Dropdown Menu */}
@@ -127,19 +129,19 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
-                    className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[540px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl p-6 grid grid-cols-2 gap-3 border border-slate-100 dark:border-slate-800"
+                    className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[540px] bg-background/95 backdrop-blur-xl rounded-2xl shadow-2xl p-6 grid grid-cols-2 gap-3 border border-border"
                   >
-                    <div className="col-span-2 mb-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-accent">Strategic Capabilities</h4>
+                    <div className="col-span-2 mb-2 pb-2 border-b border-border">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">Strategic Capabilities</h4>
                     </div>
                     {item.children.map((child) => (
                       <Link 
                         key={child.name} 
                         href={child.href}
-                        className="group/item p-3.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all border border-transparent hover:border-slate-100 dark:hover:border-slate-800 flex flex-col gap-1"
+                        className="group/item p-3.5 rounded-xl hover:bg-secondary transition-all border border-transparent hover:border-border flex flex-col gap-1"
                       >
-                        <span className="text-sm font-bold text-slate-800 dark:text-white group-hover/item:text-accent transition-colors">{child.name}</span>
-                        <p className="text-[11px] text-slate-400 font-medium leading-relaxed">{child.desc}</p>
+                        <span className="text-sm font-bold text-foreground group-hover/item:text-primary transition-colors">{child.name}</span>
+                        <p className="text-[11px] text-muted-foreground font-medium leading-relaxed">{child.desc}</p>
                       </Link>
                     ))}
                   </motion.div>
@@ -152,9 +154,9 @@ export default function Navbar() {
         {/* Right: CTA & Theme Switcher */}
         <div className="flex items-center gap-4">
           {/* Theme Toggle Button */}
-          <button 
+          <button
             onClick={toggleTheme} 
-            className="p-2.5 rounded-full border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all hover:scale-105 shrink-0 flex items-center justify-center cursor-pointer"
+            className="hidden md:flex p-2.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-secondary transition-all shrink-0 items-center justify-center cursor-pointer"
             aria-label="Toggle Theme"
           >
             {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
@@ -162,13 +164,13 @@ export default function Navbar() {
 
           <Link
             href="/contact-us"
-            className="hidden sm:flex items-center gap-2 px-6 py-2.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[13px] font-semibold tracking-wide hover:opacity-90 transition-all group cursor-pointer shadow-sm"
+            className="hidden sm:flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-[13px] font-semibold tracking-wide hover:opacity-90 transition-all group cursor-pointer shadow-sm"
           >
             Inquire <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </Link>
 
           <button
-            className="lg:hidden text-slate-800 dark:text-white p-2 hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors cursor-pointer"
+            className="lg:hidden text-foreground p-2 hover:bg-secondary rounded-lg transition-colors cursor-pointer"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -184,14 +186,14 @@ export default function Navbar() {
             initial={{ opacity: 0, scale: 1 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1 }}
-            className="lg:hidden fixed inset-0 bg-brand-primary z-[60] flex flex-col items-center justify-center p-8 text-center"
+            className="lg:hidden fixed inset-0 bg-background z-[60] flex flex-col items-center justify-center p-8 text-center"
           >
             <div className="space-y-8 mb-12">
               {navConfig.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="block text-4xl font-display font-medium text-slate-800 dark:text-white hover:text-accent transition-colors"
+                  className="block text-4xl font-display font-medium text-foreground hover:text-accent transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
@@ -201,7 +203,7 @@ export default function Navbar() {
             
             <Link 
               href="/contact-us"
-              className="w-full max-w-xs bg-slate-900 text-white dark:bg-white dark:text-slate-900 py-5 rounded-full font-bold text-lg flex items-center justify-center gap-2 hover:scale-105 transition-transform"
+              className="w-full max-w-xs bg-primary text-primary-foreground py-5 rounded-full font-bold text-lg flex items-center justify-center gap-2 hover:scale-105 transition-transform"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Inquire Now <ArrowRight size={20} />
@@ -209,7 +211,7 @@ export default function Navbar() {
             
             <button 
               onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute top-8 right-8 text-slate-800 dark:text-white p-2"
+              className="absolute top-8 right-8 text-foreground p-2"
             >
               <X size={32} />
             </button>

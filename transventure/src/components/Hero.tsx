@@ -1,128 +1,218 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Globe, BarChart3, Rocket, Shield, Cpu } from 'lucide-react';
-import Link from 'next/link';
-import SplitText from './SplitText';
+import React from "react";
+import { motion } from "motion/react";
+import {
+  ArrowRight,
+  Building2,
+  Landmark,
+  Sparkles,
+  TrendingUp,
+  Briefcase,
+} from "lucide-react";
+import Link from "next/link";
+import { MAIN_ROUTES, SOLUTION_ROUTES } from "@/src/lib/nav-config";
+
+const pillars = [
+  {
+    icon: Building2,
+    title: "Global Capability Centers",
+    desc: "Scale offshore delivery nodes before your exit or growth event.",
+    href: SOLUTION_ROUTES.gcc,
+  },
+  {
+    icon: Briefcase,
+    title: "Cross-Border M&A Exits",
+    desc: "Competitive processes with strategic buyers in NA & EU.",
+    href: SOLUTION_ROUTES.maSeller,
+  },
+  {
+    icon: TrendingUp,
+    title: "Private Growth Syndication",
+    desc: "Institutional networks and family offices for tech scale-ups.",
+    href: SOLUTION_ROUTES.growth,
+  },
+];
+
+const quickLinks = [
+  { label: "Buyer M&A", href: SOLUTION_ROUTES.maBuyer },
+  { label: "Seller Exit", href: SOLUTION_ROUTES.maSeller },
+  { label: "GCC Setup", href: SOLUTION_ROUTES.gcc },
+  { label: "Fundraising", href: SOLUTION_ROUTES.fundraising },
+  { label: "Technology", href: SOLUTION_ROUTES.technology },
+  { label: "Ecosystem", href: SOLUTION_ROUTES.ecosystem },
+];
+
+const stats = [
+  { label: "EBITDA multiples", val: "10x–14x", desc: "Promoter exit valuations" },
+  { label: "Capital pipeline", val: "$500M+", desc: "Institutional network" },
+  { label: "GCC seats scaled", val: "5,000+", desc: "Offshore deployment" },
+  { label: "Mandates delivered", val: "50+", desc: "Tech & IT services" },
+];
 
 export default function Hero() {
   return (
-    <section className="relative pt-36 pb-24 lg:pt-48 lg:pb-36 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:from-[#030712] dark:via-[#090d16] dark:to-[#030712] text-slate-900 dark:text-white transition-colors duration-300">
-      {/* Background architectural grid & subtle glows */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000002_1px,transparent_1px),linear-gradient(to_bottom,#00000002_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-60 pointer-events-none" />
-        
-        {/* Soft, dark-mode only ambient radial halo (deep background layer to avoid blurry overlapping text) */}
-        <div className="absolute -top-40 right-10 w-[500px] lg:w-[1000px] h-[500px] lg:h-[1000px] bg-accent/5 dark:bg-accent/15 blur-[150px] lg:blur-[220px] rounded-full opacity-0 dark:opacity-40 pointer-events-none z-0" />
-        
-        {/* Subtle divider */}
-        <div className="absolute inset-x-0 bottom-0 h-px bg-slate-200 dark:bg-white/5" />
-      </div>
+    <section className="relative overflow-hidden bg-background pt-[5.5rem] pb-16 text-foreground lg:pt-32 lg:pb-24">
+      {/* Ambient glow */}
+      <div className="pointer-events-none absolute -left-32 top-20 h-[28rem] w-[28rem] rounded-full bg-accent-secondary/10 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-24 top-0 h-[24rem] w-[24rem] rounded-full bg-accent/12 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-0 executive-grid opacity-40" />
 
-      <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16 relative z-10">
-        <div className="grid lg:grid-cols-[1.1fr,0.9fr] gap-16 lg:gap-24 items-center">
-          
-          {/* Left Column: Heading and Description */}
+      <div className="relative z-10 mx-auto max-w-[1500px] px-6 md:px-12 lg:px-16">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <motion.div
+            className="space-y-8 lg:col-span-7"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-8 lg:space-y-10"
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 text-slate-650 dark:text-slate-350 text-[10px] lg:text-xs font-semibold tracking-wider shadow-sm backdrop-blur-md"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-              Corporate Advisory & Growth Syndication
-            </motion.div>
-            
-            <h1 className="text-5xl md:text-7xl lg:text-[76px] font-bold font-display leading-[1.05] tracking-tight text-slate-900 dark:text-white max-w-2xl">
-              <SplitText text="10x Growth for B2B Tech Enterprises." />
+            <div className="type-eyebrow inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-4 py-2">
+              <Sparkles className="size-3.5 text-accent-tertiary" />
+              Growth & M&A Advisory
+            </div>
+
+            <h1 className="type-hero max-w-3xl">
+              Capitalizing the next generation of{" "}
+              <span className="bg-gradient-to-r from-accent via-accent-secondary to-accent bg-clip-text italic text-transparent">
+                B2B tech leaders
+              </span>
+              .
             </h1>
-            
-            <p className="text-base lg:text-lg text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl font-normal">
-              We coordinate high-stakes M&A advisory, construct offshore Global Capability Centers (GCCs), and syndicate private growth capital for digital infrastructure architects.
+
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Trans-Venture partners with founders to build GCCs, run sell-side
+              and buy-side M&A, and open capital — with hyperscaler alliances and
+              execution discipline from Mumbai to London and Singapore.
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <Link 
-                href="/contact-us" 
-                className="px-7 py-4 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-[#030712] font-semibold text-sm flex items-center justify-center gap-3 hover:opacity-90 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 shadow-xl shadow-slate-900/5 dark:shadow-accent/5 group cursor-pointer"
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href={MAIN_ROUTES.contact}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition hover:scale-[1.02] hover:opacity-95"
               >
-                Inquire Strategy
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1.5 transition-transform duration-300" />
+                Inquire strategy
+                <ArrowRight className="size-4" />
               </Link>
-              <Link 
-                href="/what-we-do" 
-                className="px-7 py-4 rounded-xl bg-transparent hover:bg-slate-100 dark:hover:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white font-semibold text-sm flex items-center justify-center gap-3 transition-all duration-300 hover:border-slate-300 dark:hover:border-white/20 cursor-pointer"
+              <Link
+                href={MAIN_ROUTES.whatWeDo}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-8 py-4 text-sm font-semibold backdrop-blur-sm transition hover:border-accent/40 hover:bg-secondary"
               >
-                Explore Mandates
+                Explore mandates
               </Link>
             </div>
 
-            <div className="mt-16 pt-8 border-t border-slate-200 dark:border-white/5 flex items-center justify-between text-slate-400 dark:text-slate-500 text-[10px] font-semibold tracking-wider">
-              <span className="text-slate-500 dark:text-slate-400">Institutional Corridors //</span>
-              <div className="flex gap-6 lg:gap-10">
-                <span>MUMBAI</span>
-                <span>LONDON</span>
-                <span>GLOBAL</span>
+            <div className="flex flex-wrap gap-2 pt-2">
+              {quickLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-full border border-border bg-secondary/50 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition hover:border-accent/30 hover:text-accent"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Deal corridors
+              </span>
+              <div className="flex flex-wrap gap-4 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground sm:gap-8">
+                <span>London desk</span>
+                <span>Mumbai HQ</span>
+                <span>Singapore hub</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Premium Adaptive Telemetry Panel */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden lg:block relative"
+            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* Soft backdrop blur card wrapper */}
-            <div className="relative z-10 p-10 bg-slate-50/50 dark:bg-slate-950/20 border border-slate-200 dark:border-white/5 backdrop-blur-2xl rounded-[32px] overflow-hidden group shadow-xl dark:shadow-2xl transition-all duration-700 hover:border-slate-350 dark:hover:border-accent/20">
-              {/* Internal card hover light grid */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-slate-900/[0.01] dark:from-accent/5 via-transparent to-slate-900/[0.01] dark:to-accent-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
-              
-              <div className="grid grid-cols-2 gap-6 relative z-10">
-                {[
-                  { icon: BarChart3, label: 'EBITDA Expansion', val: '10x', desc: 'Promoter Growth' },
-                  { icon: Globe, label: 'Capital Access', val: '$500M+', desc: 'Syndicated Funding' },
-                  { icon: Rocket, label: 'GCC Setup Capacity', val: '5,000+', desc: 'FTE Offshore Seats' },
-                  { icon: Shield, label: 'M&A Deal Velocity', val: '50+', desc: 'Elite Transactions' },
-                ].map((stat, i) => (
-                  <div 
-                    key={i} 
-                    className="p-6 bg-white dark:bg-white/[0.01] border border-slate-200/60 dark:border-white/5 rounded-2xl hover:border-slate-400 dark:hover:border-accent-secondary/30 hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-all duration-500 group/card cursor-default shadow-sm dark:shadow-none"
-                  >
-                    <stat.icon className="h-6 w-6 text-blue-600 dark:text-accent-secondary mb-4 group-hover/card:scale-110 transition-transform duration-300" />
-                    <div className="text-4xl font-extrabold font-display mb-1 text-slate-900 dark:text-white tracking-tight">{stat.val}</div>
-                    <div className="text-[9px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">{stat.label}</div>
-                    <div className="text-[8px] text-slate-400 dark:text-slate-600 uppercase tracking-widest">{stat.desc}</div>
-                  </div>
-                ))}
-              </div>
-              
-              {/* Bottom active deal dashboard component */}
-              <div className="mt-8 p-5 bg-white dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/5 rounded-2xl flex items-center justify-between shadow-inner">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-accent-secondary">Live Private Mandate</p>
-                  </div>
-                  <p className="text-xs font-bold text-slate-800 dark:text-white font-display">Offshore Tech Scale: +22% EBITDA Yield</p>
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/90 p-8 shadow-[var(--shadow-lift)] backdrop-blur-xl lg:p-10">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-60"
+                style={{
+                  background:
+                    "radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent)",
+                }}
+              />
+
+              <div className="relative space-y-6">
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-[#3ca2fa]">
+                    // Investment mandate
+                  </span>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-foreground">
+                    Active advisory pillars
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Structured paths from capability build to liquidity and
+                    capital events.
+                  </p>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Cpu size={14} className="text-slate-400 dark:text-slate-500 animate-spin duration-[4000ms]" />
-                  <span className="text-[9px] font-mono text-slate-400 dark:text-slate-500">SYS_OK</span>
+
+                <div className="space-y-4">
+                  {pillars.map((item, idx) => (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      className="group flex gap-4 rounded-xl border border-transparent p-3 transition hover:border-border hover:bg-secondary/60"
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-accent transition group-hover:border-accent/30 group-hover:bg-accent/10">
+                        <item.icon className="size-5" />
+                      </span>
+                      <span>
+                        <span className="block text-sm font-bold text-foreground group-hover:text-accent">
+                          {item.title}
+                        </span>
+                        <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                          {item.desc}
+                        </span>
+                      </span>
+                      <ArrowRight className="ml-auto size-4 shrink-0 self-center text-muted-foreground opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100 group-hover:text-accent" />
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-border pt-4 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                  <span className="flex items-center gap-1.5">
+                    <span className="size-1.5 animate-pulse rounded-full bg-success" />
+                    Transaction active
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Landmark className="size-3 text-accent-tertiary" />
+                    SEBI / SEC aligned
+                  </span>
                 </div>
               </div>
             </div>
           </motion.div>
-          
         </div>
+
+        <motion.div
+          className="mt-16 grid grid-cols-2 gap-4 lg:mt-20 lg:grid-cols-4 lg:gap-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.35 }}
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="group rounded-2xl border border-border bg-card/50 p-5 transition hover:border-accent/25 hover:bg-secondary/40 lg:p-6"
+            >
+              <p className="font-display text-2xl font-bold text-foreground sm:text-3xl">
+                {stat.val}
+              </p>
+              <p className="mt-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                {stat.label}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground/90">{stat.desc}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

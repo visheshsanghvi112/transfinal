@@ -44,11 +44,19 @@ export default function InteractiveTree() {
 
     let nodes: TreeNode[] = [];
     const mouse = { x: -1000, y: -1000, active: false };
+    const styles = getComputedStyle(document.documentElement);
+    const themeColor = (token: string, fallback: string) =>
+      styles.getPropertyValue(token).trim() || fallback;
+    const coreHighlight = themeColor('--primary-foreground', '#ffffff');
 
     const initTree = () => {
       nodes = [];
       const centerX = width / 2;
       const baseTargetY = height - 50;
+      const accent = themeColor('--accent', '#2454c6');
+      const accentSecondary = themeColor('--accent-secondary', '#0b756d');
+      const accentTertiary = themeColor('--accent-tertiary', '#a66f21');
+      const success = themeColor('--success', '#0d9488');
 
       // 1. Root Node (Trunk Base)
       nodes.push({
@@ -59,7 +67,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 8,
-        color: '#6366f1', // Indigo
+        color: accent,
         parentIndex: null,
       });
 
@@ -72,7 +80,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 7,
-        color: '#6366f1',
+        color: accent,
         parentIndex: 0,
       });
 
@@ -85,7 +93,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 7,
-        color: '#3b82f6', // Blue
+        color: accent,
         parentIndex: 1,
       });
 
@@ -98,7 +106,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 6,
-        color: '#06b6d4', // Cyan
+        color: accentSecondary,
         parentIndex: 2,
       });
 
@@ -111,7 +119,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 6,
-        color: '#8b5cf6', // Purple
+        color: accent,
         parentIndex: 2,
       });
 
@@ -124,7 +132,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 5,
-        color: '#10b981', // Emerald
+        color: accentSecondary,
         parentIndex: 3,
         label: 'M&A Advisory',
       });
@@ -136,7 +144,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 5,
-        color: '#10b981',
+        color: success,
         parentIndex: 3,
         label: 'Growth GTM',
       });
@@ -150,7 +158,7 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 5,
-        color: '#ec4899', // Pink
+        color: accentTertiary,
         parentIndex: 4,
         label: 'GCC Hubs',
       });
@@ -162,19 +170,19 @@ export default function InteractiveTree() {
         vx: 0,
         vy: 0,
         radius: 5,
-        color: '#ec4899',
+        color: accentTertiary,
         parentIndex: 4,
         label: 'IPO Advisory',
       });
 
       // 8. Dynamic Leaves (Glowing Tech Nodes)
       const leafSpecs = [
-        { px: 5, dx: -200, dy: -330, color: '#10b981', lbl: 'Tech Scale' },
-        { px: 5, dx: -130, dy: -340, color: '#34d399', lbl: 'Exit Mandates' },
-        { px: 6, dx: -60, dy: -350, color: '#22c55e', lbl: 'Capital Pool' },
-        { px: 7, dx: 60, dy: -350, color: '#f43f5e', lbl: 'Sourcing Engine' },
-        { px: 7, dx: 130, dy: -340, color: '#a78bfa', lbl: 'Hyperscalers' },
-        { px: 8, dx: 200, dy: -330, color: '#c084fc', lbl: 'Delivery Pipeline' },
+        { px: 5, dx: -200, dy: -330, color: success, lbl: 'Tech Scale' },
+        { px: 5, dx: -130, dy: -340, color: accentSecondary, lbl: 'Exit Mandates' },
+        { px: 6, dx: -60, dy: -350, color: accentSecondary, lbl: 'Capital Pool' },
+        { px: 7, dx: 60, dy: -350, color: accent, lbl: 'Sourcing Engine' },
+        { px: 7, dx: 130, dy: -340, color: accent, lbl: 'Hyperscalers' },
+        { px: 8, dx: 200, dy: -330, color: accentTertiary, lbl: 'Delivery Pipeline' },
       ];
 
       leafSpecs.forEach((leaf) => {
@@ -298,7 +306,7 @@ export default function InteractiveTree() {
         // White core highlight for premium feel
         ctx.beginPath();
         ctx.arc(node.x, node.y, r * 0.4, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = coreHighlight;
         ctx.fill();
         ctx.restore();
       });
@@ -336,7 +344,7 @@ export default function InteractiveTree() {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full h-[500px] relative overflow-hidden flex items-center justify-center select-none bg-slate-900/10 dark:bg-white/5 border border-slate-200/50 dark:border-white/5 rounded-3xl backdrop-blur-3xl shadow-inner">
+    <div ref={containerRef} className="w-full h-[500px] relative overflow-hidden flex items-center justify-center select-none bg-secondary/40 border border-border rounded-3xl backdrop-blur-3xl shadow-inner">
       {/* Background grids */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-accent/5 via-transparent to-transparent pointer-events-none" />
       
@@ -345,11 +353,11 @@ export default function InteractiveTree() {
       {/* Floating dynamic label displays */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 transition-all duration-300 pointer-events-none text-center">
         {hoveredLabel ? (
-          <div className="px-5 py-2.5 rounded-full bg-slate-950/90 text-white text-xs font-bold uppercase tracking-widest border border-accent shadow-2xl backdrop-blur-md animate-bounce">
+          <div className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest border border-accent shadow-2xl backdrop-blur-md animate-bounce">
             {hoveredLabel}
           </div>
         ) : (
-          <div className="px-4 py-2 rounded-full bg-slate-800/40 text-slate-400 dark:text-white/40 text-[10px] font-bold uppercase tracking-wider border border-slate-200/10">
+          <div className="px-4 py-2 rounded-full bg-secondary/80 text-muted-foreground text-[10px] font-bold uppercase tracking-wider border border-border">
             Hover branches to inspect nodes
           </div>
         )}
